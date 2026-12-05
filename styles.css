@@ -965,6 +965,18 @@ body {
   color: var(--accent);
 }
 
+.exp-supervisors {
+  margin-top: 1.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.exp-supervisors strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
 #exp-tab-comtrade:checked ~ .exp-tab-list label[for="exp-tab-comtrade"],
 #exp-tab-vinaver:checked ~ .exp-tab-list label[for="exp-tab-vinaver"] {
   color: var(--accent);
