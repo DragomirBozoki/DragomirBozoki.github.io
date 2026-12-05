@@ -3,7 +3,7 @@
    featured:    1 to 4 on exactly four projects; sets the order of the 2x2 grid.
    cardImage:   image for a featured card (shown 16:9, cropped to fit), with cardAlt as its alt text.
                 cardFit: "contain" shows the whole image on white instead (diagrams).
-   cardSpec:    for a project with no image yet: a few short factual lines shown in its place.
+   cardCredit:  optional image credit shown on the card (for images that are not my own).
    cardTitle / cardExcerpt: optional shorter text for the featured card only.
    status:      optional label on the card, e.g. "Ongoing research".
    After editing this file (or styles.css / main.js), bump the ?v= number on the
@@ -18,7 +18,9 @@ window.POSTS = [
     type: "project",
     featured: 1,
     status: "Ongoing research",
-    cardSpec: ["Flow-matching U-Net", "16.9M parameters", "128 × 128 Gulf Stream patches", "Mercator sea surface height"],
+    cardImage: "/images/ssh/gulf-stream-nasa-svs.jpg",
+    cardAlt: "Visualization of Gulf Stream surface currents off the North American coast, coloured by sea surface temperature (NASA Scientific Visualization Studio), shown as context, not a project result",
+    cardCredit: "Image: NASA/GSFC Scientific Visualization Studio",
     cardExcerpt:
       "M2 research project at LIP6, Sorbonne Université, supervised by Dominique Béréziat. A 16.9M-parameter flow-matching U-Net trained on Gulf Stream patches of Mercator sea surface height. Evaluation in progress; date conditioning is the next step.",
     cardLink: "Project page",

@@ -32,26 +32,20 @@ function createPills(tags) {
     .join("");
 }
 
-/* Card media: the project image, or for a project without one yet
-   (ongoing research) a few factual lines set in type. The lines repeat
-   the excerpt, so screen readers skip them. */
+/* Card media: the project image, with a small credit line on top
+   when the image is not my own. */
 function createProjectMedia(post) {
-  if (post.cardImage) {
-    const fit = post.cardFit === "contain" ? " project-media--contain" : "";
-    return `
-      <div class="project-media${fit}">
-        <img src="${escapeHtml(post.cardImage)}" alt="${escapeHtml(post.cardAlt || post.title)}" loading="lazy" decoding="async" />
-      </div>`;
-  }
+  if (!post.cardImage) return `<div class="project-media"></div>`;
 
-  if (Array.isArray(post.cardSpec)) {
-    return `
-      <div class="project-media project-media--spec" aria-hidden="true">
-        <ul>${post.cardSpec.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
-      </div>`;
-  }
-
-  return `<div class="project-media"></div>`;
+  const fit = post.cardFit === "contain" ? " project-media--contain" : "";
+  const credit = post.cardCredit
+    ? `<span class="project-media-credit">${escapeHtml(post.cardCredit)}</span>`
+    : "";
+  return `
+    <div class="project-media${fit}">
+      <img src="${escapeHtml(post.cardImage)}" alt="${escapeHtml(post.cardAlt || post.title)}" loading="lazy" decoding="async" />
+      ${credit}
+    </div>`;
 }
 
 function renderFeaturedProjects(posts) {
