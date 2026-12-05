@@ -32,6 +32,28 @@ function createPills(tags) {
     .join("");
 }
 
+/* Card media: the project image, or for a project without one yet
+   (ongoing research) a few factual lines set in type. The lines repeat
+   the excerpt, so screen readers skip them. */
+function createProjectMedia(post) {
+  if (post.cardImage) {
+    const fit = post.cardFit === "contain" ? " project-media--contain" : "";
+    return `
+      <div class="project-media${fit}">
+        <img src="${escapeHtml(post.cardImage)}" alt="${escapeHtml(post.cardAlt || post.title)}" loading="lazy" decoding="async" />
+      </div>`;
+  }
+
+  if (Array.isArray(post.cardSpec)) {
+    return `
+      <div class="project-media project-media--spec" aria-hidden="true">
+        <ul>${post.cardSpec.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
+      </div>`;
+  }
+
+  return `<div class="project-media"></div>`;
+}
+
 function renderFeaturedProjects(posts) {
   const root = document.querySelector("[data-featured-projects]");
   if (!root) return;
@@ -44,19 +66,16 @@ function renderFeaturedProjects(posts) {
     .map(
       (post) => `
         <a class="project-card" href="${escapeHtml(post.href)}">
-          <div class="project-media">
-            ${
-              post.cardImage
-                ? `<img src="${escapeHtml(post.cardImage)}" alt="${escapeHtml(post.cardAlt || post.title)}" loading="lazy" />`
-                : ""
-            }
-          </div>
+          ${createProjectMedia(post)}
           <div class="project-body">
-            <p class="project-meta">${escapeHtml(post.dateLabel)}</p>
-            <h3 class="project-title">${escapeHtml(post.title)}</h3>
-            <p class="project-excerpt">${escapeHtml(post.excerpt)}</p>
-            <ul class="pill-row" aria-label="Technologies">${createPills(post.tags)}</ul>
-            <span class="project-link">Read the full write-up <span aria-hidden="true">&rarr;</span></span>
+            <p class="project-meta">
+              ${post.status ? `<span class="project-status">${escapeHtml(post.status)}</span>` : ""}
+              <span>${escapeHtml(post.dateLabel)}</span>
+            </p>
+            <h3 class="project-title">${escapeHtml(post.cardTitle || post.title)}</h3>
+            <p class="project-excerpt">${escapeHtml(post.cardExcerpt || post.excerpt)}</p>
+            <ul class="pill-row" aria-label="Topics">${createPills(post.tags)}</ul>
+            <span class="project-link">${escapeHtml(post.cardLink || "Read the write-up")} <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
       `
